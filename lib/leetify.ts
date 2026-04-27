@@ -8,7 +8,7 @@ export interface LeetifyOptions
 	substitutionProbability: number
 }
 
-const DEFAULT_OPTIONS: LeetifyOptions = {
+export const DEFAULT_OPTIONS: LeetifyOptions = {
 	preserveSpaces: false,
 	substitutionProbability: 0.3,
 }
@@ -24,7 +24,11 @@ export function leetify(input: string, options?: Partial<LeetifyOptions>)
 		.split('')
 		.map((s) =>
 		{
-			if (!isLetter(s) || _.random(0, 1, true) < substitutionProbability) return s
+			if (
+				!isLetter(s)
+				|| !substitutionProbability
+				|| _.random(0, 1, true) >= substitutionProbability
+			) return s
 			const S = s.toUpperCase() as keyof typeof DICTIONARY
 			return _.sample(DICTIONARY[S])!
 		})

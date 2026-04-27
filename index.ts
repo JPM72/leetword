@@ -1,15 +1,22 @@
 import _ from 'lodash'
 import { leetify } from './lib/leetify'
 import { buildPassword } from './lib/build-password'
+import { parseArgs } from "node:util"
 
-const raw: string[] = []
-
-process.argv.slice(2).forEach((val, index) =>
-{
-	raw.push(val)
+const { values, positionals } = parseArgs({
+	options: {
+		preserveSpaces: { type: "boolean", short: "p", default: false },
+		substitutionProbability: { type: "string", short: "s", default: "0.3" },
+		count: { type: "string", short: "n" },
+	},
+	allowPositionals: true,
 })
 
-const pw = raw.map(s => buildPassword(s))
+const options = buildPassword.options(values)
+const { count } = options
+const pw = _(positionals).map(s => _.times(count, () => buildPassword(s, options))).flatten().value()
 
-console.log(leetify(`Created ${pw.length} leetified password${pw.length > 1 ? 's' : ''}:`, { preserveSpaces: true }))
+console.log(
+	leetify(`Created ${pw.length} leetified password${pw.length > 1 ? 's' : ''}:`, { preserveSpaces: true, substitutionProbability: 0.1 })
+)
 for (const p of pw) console.log(p)
