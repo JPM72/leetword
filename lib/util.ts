@@ -1,0 +1,1 @@
+export const isLetter = (s: string) => /[a-z]/i.test(s)

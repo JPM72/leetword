@@ -1,0 +1,1 @@
+Strong password generator via conversion to 1337/leet-speak.
